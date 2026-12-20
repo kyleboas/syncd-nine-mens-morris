@@ -6,13 +6,14 @@
 <title>Nine Men's Morris</title>
 <link rel="stylesheet" href="syncd-ui.css">
 </head>
-<body class="game">
+<body class="game skinned skin-nine-mens-morris">
 <main class="app">
   <header class="topbar"><div class="brand">Nine Men's Morris<span class="meta" id="meta"></span></div><div class="seats" id="seats"></div></header>
   <div class="status" id="status">Loading…</div>
   <svg class="board-svg" id="board" viewBox="0 0 70 70" style="--chrome: 112px"></svg>
 </main>
 <script src="syncd-game.js"></script>
+<script src="motion.js"></script>
 <script src="table.js"></script>
 <script>
 // Nine Men's Morris. Each side places 9 pieces, then moves them along the lines to a free neighbouring point
@@ -49,6 +50,7 @@ function hasMove(s) {
 }
 
 Table.start({
+  motion: { win: true }, // confetti on a win (motion.js); this board animates itself
   names: ['White', 'Black'], tones: TONES,
   reset: function () { b = new Array(24).fill(null); hand = [9, 9]; turn = 0; res = null; last = null; quiet = 0; sel = null; pending = null; },
   turn: function () { return turn; },
@@ -76,6 +78,9 @@ Table.start({
     var NS = 'http://www.w3.org/2000/svg', h = '';
     [[0, 6], [1, 5], [2, 4]].forEach(function (r) { var a = 5 + r[0] * 10, w = (r[1] - r[0]) * 10; h += '<rect class="svg-line" x="' + a + '" y="' + a + '" width="' + w + '" height="' + w + '"/>'; });
     h += '<path class="svg-line" d="M35 5V25M35 45V65M5 35H25M45 35H65"/>';
+    h += '<defs><radialGradient id="ivory" cx="34%" cy="26%" r="76%"><stop/><stop offset=".72"/><stop offset="1"/></radialGradient>' +
+      '<radialGradient id="onyx" cx="34%" cy="26%" r="76%"><stop/><stop offset=".72"/><stop offset="1"/></radialGradient></defs>' +
+      '<path class="inlay" d="M35 31l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/>';
     svg.innerHTML = h;
     if (!ctx.canMove) { sel = null; pending = null; }
     var takes = pending ? takeable(after(turn, pending.from, pending.to), turn) : [];
@@ -117,6 +122,21 @@ function tap(i, ctx) {
   } else sel = hand[turn] === 0 && b[i] === turn ? i : null;
   Table.redraw();
 }
+</script>
+<script src="help.js"></script>
+<script>
+Help.start({
+  id: 'nine-mens-morris',
+  title: 'Nine Men\'s Morris',
+  steps: [
+    { text: 'Each player has 9 pieces. White goes first. Take turns putting one piece on any empty dot.', play: [{ to: 0 }, { to: 4 }, { to: 9 }, { to: 13 }, { to: 22 }] },
+    { text: 'Get 3 of your pieces in a straight line and you get to remove one of the other player’s pieces.', play: [{ to: 0 }, { to: 4 }, { to: 1 }, { to: 13 }, { to: 2, take: 4 }] },
+    { text: 'Now you try. You’re White. Put a piece on the dot that makes 3 in a row, then tap a black piece to remove it.', setup: [{ to: 0 }, { to: 4 }, { to: 1 }, { to: 13 }], try: true, goal: function (m) { return m.to === 2; }, done: '3 in a row! You removed a black piece.' },
+    { text: 'Once all 9 pieces are down, take turns sliding a piece along a line to the next empty dot. If you’re down to 3 pieces, you can jump to any empty dot.' },
+    { text: 'You win when the other player has only 2 pieces left or can’t move. If a long time goes by with no pieces removed, it’s a tie.' },
+    { text: 'Playing in a Syncd room? Tap Play White or Play Black at the top to join the game. Everyone else watches. Playing alone? You play both sides.' },
+  ],
+});
 </script>
 </body>
 </html>
