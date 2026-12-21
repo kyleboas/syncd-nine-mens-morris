@@ -131,7 +131,7 @@ Help.start({
   steps: [
     { text: 'Each player has 9 pieces. White goes first. Take turns putting one piece on any empty dot.', play: [{ to: 0 }, { to: 4 }, { to: 9 }, { to: 13 }, { to: 22 }] },
     { text: 'Get 3 of your pieces in a straight line and you get to remove one of the other player’s pieces.', play: [{ to: 0 }, { to: 4 }, { to: 1 }, { to: 13 }, { to: 2, take: 4 }] },
-    { text: 'Now you try. You’re White. Put a piece on the dot that makes 3 in a row, then tap a black piece to remove it.', setup: [{ to: 0 }, { to: 4 }, { to: 1 }, { to: 13 }], try: true, goal: function (m) { return m.to === 2; }, done: '3 in a row! You removed a black piece.' },
+    { text: 'Now you try. You’re White. Put a piece on the dot that makes 3 in a row, then tap a black piece to remove it.', setup: [{ to: 0 }, { to: 4 }, { to: 1 }, { to: 13 }], try: true, show: [{ to: 2, take: 4 }], goal: function (m) { return m.to === 2; }, done: '3 in a row! You removed a black piece.' },
     { text: 'Once all 9 pieces are down, take turns sliding a piece along a line to the next empty dot. If you’re down to 3 pieces, you can jump to any empty dot.' },
     { text: 'You win when the other player has only 2 pieces left or can’t move. If a long time goes by with no pieces removed, it’s a tie.' },
     { text: 'Playing in a Syncd room? Tap Play White or Play Black at the top to join the game. Everyone else watches. Playing alone? You play both sides.' },
